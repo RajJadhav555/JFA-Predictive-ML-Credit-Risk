@@ -25,6 +25,7 @@ A machine learning credit risk project built on the [Kaggle "Give Me Some Credit
 5. **Enterprise SQL Analytics (MySQL 8.4)** — Bulk-loaded 150k records, added stored generated columns, and built multi-dimensional risk matrices and window functions proving delinquent borrowers generate 67.4% of portfolio loss.
 6. **Streamlit Underwriting Cockpit** — Interactive dashboard with `@st.cache_resource` for sub-millisecond inference, executive profit/loss scoreboard, and live applicant risk assessment.
 7. **Regulatory Model Explainability (TreeSHAP)** — Integrated sub-millisecond local feature attribution compliant with CCCFA (NZ) and RBNZ Responsible Lending Code, isolating top adverse action risk escalators and mitigating credit strengths.
+8. **Cloud Medallion Pipeline (Snowflake + DuckDB)** — Implemented Bronze → Silver → Gold IFRS 9 ECL pipelines locally in [`lakehouse/`](lakehouse/) (DuckDB + Parquet) and in the cloud in [`snowflake/`](snowflake/) (Snowflake on AWS, `122ms` Gold runtime, `$328.6M` portfolio ECL).
 
 ## Project Structure
 
@@ -42,6 +43,9 @@ A machine learning credit risk project built on the [Kaggle "Give Me Some Credit
 ├── boosting_model.py                # Day 7: LightGBM
 ├── threshhold_optimization.py       # Day 8: Profit/Loss cost matrix
 ├── app.py                           # Day 9: Streamlit underwriting cockpit & TreeSHAP
+├── lakehouse/                       # DuckDB + Parquet Bronze-Silver-Gold IFRS 9 pipeline
+├── snowflake/                       # Snowflake (AWS) Bronze-Silver-Gold SQL scripts & proof
+├── JFA_visual_report.pbix           # Power BI IFRS 9 portfolio risk & ECL cockpit
 ├── audit_queries.sql                # Enterprise MySQL 8.4 risk queries & window functions
 └── DAY-*-PROJECT-2-LOCK.md          # Daily build logs with verified metrics
 ```
@@ -58,7 +62,7 @@ streamlit run app.py
 
 ## Tech Stack
 
-Python · Pandas · NumPy · Scikit-Learn · LightGBM · MySQL 8.4 · Streamlit · Matplotlib · Seaborn
+Python · Pandas · NumPy · Scikit-Learn · LightGBM · MySQL 8.4 · Snowflake · DuckDB · Power BI · Streamlit · Matplotlib · Seaborn
 
 ## Author
 
